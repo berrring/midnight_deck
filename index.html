@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIDNIGHT DECK — Rainy Tokyo Lo-Fi Synth</title>
+<link rel="stylesheet" href="./css/base.css"><link rel="stylesheet" href="./css/app.css">
+</head><body>
+<canvas id="scene"></canvas>
+<div class="shell deck-wrap">
+  <header class="topbar card">
+    <div class="brand"><span class="dot"></span><div><div class="title">Midnight Deck</div><div class="sub">Rainy Tokyo Lo-Fi Synth &amp; Focus Lab</div></div></div>
+    <div class="row"><span class="label" id="chordLabel">CHORD: —</span><span class="label mono" id="tyoClock">TYO --:--</span><button class="btn primary" id="powerBtn">ENGAGE</button></div>
+  </header>
+  <main class="grid-3">
+    <section class="card">
+      <div class="label">Rhodes Deck &amp; Spectrum</div>
+      <canvas id="spec" width="320" height="90"></canvas>
+      <div class="prog-list" id="progList"></div>
+      <label class="slider-row"><span class="label">BPM <b id="bpmVal">74</b></span><input id="bpm" type="range" min="54" max="110" value="74"></label>
+    </section>
+    <section class="card">
+      <div class="label">Ambient Mixer (5 CH)</div>
+      <div class="faders" id="faders"></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="thunderBtn">Thunder Roll (L)</button><button class="btn" id="zenBtn">Zen (H)</button></div>
+    </section>
+    <section class="card">
+      <div class="label">Pomodoro Focus Timer</div>
+      <div class="timer-display mono" id="timerDisplay">25:00</div>
+      <div class="row" style="justify-content:center;margin:10px 0">
+        <button class="btn active" data-mode="1500">25m</button><button class="btn" data-mode="300">5m</button><button class="btn" data-mode="900">15m</button>
+      </div>
+      <div class="row" style="justify-content:center">
+        <button class="btn primary" id="timerStart">START</button><button class="btn" id="timerReset">RESET</button>
+      </div>
+      <div class="sub" id="streakText" style="text-align:center;margin-top:10px">Sessions today: 0</div>
+    </section>
+  </main>
+  <footer class="topbar card" id="presetBar"></footer>
+</div>
+<button class="btn zen-restore" id="zenRestore">SHOW HUD (H)</button>
+<script type="module" src="./js/app.js"></script>
+</body></html>
