@@ -1,11 +1,14 @@
 # Midnight Deck
 
-Interactive **Rainy Tokyo Night Lo-Fi Synth**, procedural ambient mixer, FFT spectrum analyzer, and Pomodoro focus timer. Zero external assets — 100% Web Audio API + Canvas.
+Warm **Kyoto Listening Room** lo-fi synth, rain soundscape mixer, spinning vinyl platter, analog VU meter, and study timer.
 
 **Live Demo:** https://berrring.github.io/midnight_deck/
 
-## Features
-- 5-channel ambient mixer (Master, Rain, Thunder with lightning flashes, Vinyl, Rhodes chords)
-- 4 chord progressions (`Shibuya Night`, `Hakone Fog`, `Wangan Drift`, `Quiet Rain`)
-- Live Tokyo JST clock, 4 neon themes, Pomodoro focus timer with `localStorage` session counter
-- Shortcuts: `Space` play/pause, `L` thunder, `T` timer, `H` Zen mode
+## Backend (`backend/`) — Elixir + Plug + Bandit
+- `GET /api/health`
+- `GET /api/progressions` — chord voicings enriched with MIDI-to-Hz frequencies
+- `GET /api/presets` / `POST /api/presets` — ETS-backed in-memory preset store
+
+```bash
+cd backend && mix deps.get && mix test && mix run --no-halt
+```
